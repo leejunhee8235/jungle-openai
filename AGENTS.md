@@ -1,0 +1,28 @@
+# Project Agent Rules
+
+- 이 프로젝트의 새 문서, 가이드, README, 기획서, 요약문은 사용자가 따로 요청하지 않는 한 한국어로 작성한다.
+- UI 문구와 사용자에게 노출되는 앱 텍스트는 기본적으로 영어로 작성한다.
+- OpenAI agent 관련 구현은 공식 Agents SDK 가이드를 1차 기준으로 삼는다: https://developers.openai.com/api/docs/guides/agents
+- 단일 모델 호출과 앱 소유 로직/도구만으로 충분하면 Responses API를 우선 고려한다.
+- 오케스트레이션, 도구 실행, 승인, 상태, 핸드오프, 가드레일, 트레이싱, 평가 루프가 필요하면 Agents SDK를 사용한다.
+- 이미지 생성/수정을 에이전트에 넣을 때는 기본적으로 `gpt-image-2`를 고려한다.
+- 단일 이미지 생성/수정은 Image API에서 `model: "gpt-image-2"`를 직접 지정한다.
+- 대화형 이미지 생성, 반복 수정, 이전 결과 기반 편집은 Responses API의 `image_generation` 내장 도구를 우선 고려한다.
+- 프론트엔드는 React + TypeScript + Vite + Tailwind CSS 구조를 유지한다.
+- 백엔드는 FastAPI + SQLAlchemy + Alembic 구조를 유지한다.
+- 기본 DB는 SQLite로 시작하되 `DATABASE_URL` 교체만으로 PostgreSQL 전환이 가능해야 한다.
+- PostgreSQL 전환을 고려해 모델, 마이그레이션, 쿼리에서 SQLite 전용 기능에 과도하게 의존하지 않는다.
+- 인증은 JWT 기반으로 구현하고, Role 기반 접근 제어는 `user`와 `admin`을 최소 역할로 둔다.
+- 일반 사용자는 본인 퀴즈 CRUD, 풀이, 즐겨찾기, AI 생성/수정/검수 기능을 사용할 수 있어야 한다.
+- 관리자는 유저/퀴즈/신고/검수 대기열/통계/개선 요청 기능에 접근할 수 있어야 한다.
+- AI 생성 퀴즈는 바로 공개하지 않고 검수 결과와 사용자 최종 확인을 거쳐 등록한다.
+- AI agent 출력은 가능하면 Pydantic typed output으로 검증한다.
+- 내부 AI tool은 순수하고 타입이 명확한 함수로 분리해 향후 MCP tool로 노출 가능하게 설계한다.
+- MVP에서는 MCP를 필수로 붙이지 않는다.
+- RAG는 MVP에서 문서 업로드, 청킹, 임베딩 저장, 유사도 검색의 단순 구조로 시작한다.
+- 향후 vector store 또는 PostgreSQL pgvector로 확장할 수 있도록 검색 계층을 분리한다.
+- 정글 테마 UI는 프리미엄 웹앱 느낌을 유지하고, 유치한 게임식 표현은 피한다.
+- 카드, 버튼, 폼, 관리자 화면은 정돈되고 부드러운 UX를 우선한다.
+- 퀴즈 카드 대표 이미지는 퀴즈 이미지가 아니라 작성자의 정글 테마 프로필 이미지를 사용한다.
+- 구현 전 기존 파일을 먼저 확인하고, 사용자가 만든 변경을 임의로 되돌리지 않는다.
+- 테스트는 인증, 권한, 퀴즈 CRUD, 풀이/채점, 즐겨찾기, AI mock, RAG mock, 관리자 권한을 우선한다.

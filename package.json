@@ -1,0 +1,17 @@
+{
+  "name": "jungle-openai",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:backend": "cd backend && .venv\\Scripts\\python.exe -m uvicorn app.main:app --reload",
+    "test": "npm run test:backend && npm run test:frontend",
+    "test:backend": "cd backend && .venv\\Scripts\\python.exe -m pytest",
+    "test:frontend": "npm --prefix frontend run test -- --run",
+    "lint": "npm --prefix frontend run lint",
+    "typecheck": "npm --prefix frontend run typecheck"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
